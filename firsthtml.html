@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Winds Meet – Epic Wuxia RPG | Free Download</title>
+<meta name="description" content="Experience ancient China like never before. Where Winds Meet is an epic open-world Wuxia action RPG. Walk on water, master legendary sword techniques, and shape your destiny.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f0dfa0;
+    --red: #8b1a1a;
+    --red-bright: #c0392b;
+    --ink: #0a0705;
+    --ink-mid: #1a1208;
+    --paper: #f5ead6;
+    --paper-dark: #e8d4b0;
+    --jade: #2d6a4f;
+    --jade-light: #52b788;
+    --smoke: rgba(200,168,76,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.08s ease, width 0.2s, height 0.2s;
+  }
+
+  /* ── GEO BANNER ── */
+  #geo-banner {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--red);
+    color: var(--paper);
+    text-align: center;
+    padding: 12px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid var(--gold);
+  }
+
+  /* ── PARTICLES ── */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle linear infinite;
+  }
+
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-20px) translateX(60px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 60px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(139,26,26,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(45,106,79,0.06) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(201,168,76,0.02) 80px, rgba(201,168,76,0.02) 81px),
+      repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(201,168,76,0.02) 80px, rgba(201,168,76,0.02) 81px);
+    z-index: -1;
+  }
+
+  /* Ink wash texture overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Chinese ink strokes decoration */
+  .ink-stroke {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.07;
+  }
+  .ink-stroke-1 {
+    top: 10%; left: 5%;
+    width: 180px;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .ink-stroke-2 {
+    bottom: 15%; right: 5%;
+    width: 140px;
+    animation: drift 15s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes drift {
+    from { transform: translateY(0) rotate(-2deg); }
+    to { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '⸺';
+    opacity: 0.5;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 900;
+    font-size: clamp(2.8rem, 8vw, 7rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--gold-light);
+    text-shadow:
+      0 0 60px rgba(201,168,76,0.4),
+      0 0 120px rgba(201,168,76,0.15),
+      0 4px 0 rgba(0,0,0,0.8);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s ease forwards;
+  }
+
+  .hero-title span {
+    display: block;
+    font-size: 0.42em;
+    letter-spacing: 0.5em;
+    color: var(--gold-pale);
+    text-shadow: 0 0 30px rgba(201,168,76,0.3);
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  .hero-tagline {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--paper-dark);
+    max-width: 680px;
+    margin: 32px auto 48px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s ease forwards;
+    line-height: 1.6;
+  }
+
+  /* ── CTA BLOCK ── */
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s ease forwards;
+  }
+
+  .btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #8b1a1a 0%, #c0392b 40%, #8b1a1a 100%);
+    color: var(--gold-pale);
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 20px 52px;
+    border: 1px solid rgba(201,168,76,0.5);
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 40px rgba(139,26,26,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 40%; height: 200%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+  }
+
+  .btn-primary:hover::before { left: 120%; }
+  .btn-primary:hover {
+    box-shadow: 0 0 60px rgba(192,57,43,0.7), 0 0 20px rgba(201,168,76,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .btn-icon { font-size: 20px; }
+
+  .btn-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+  }
+
+  .platform-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 8px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.7);
+    margin-top: 8px;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 2s ease forwards;
+  }
+  .scroll-hint span {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: rgba(201,168,76,0.4);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(0.5); opacity: 1; }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 40px;
+    margin: 20px 0;
+    opacity: 0.4;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider-icon {
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  /* ── STATS BAR ── */
+  #stats {
+    position: relative;
+    z-index: 2;
+    background: rgba(201,168,76,0.05);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 32px 20px;
+  }
+
+  .stats-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 16px 20px;
+    border-right: 1px solid rgba(201,168,76,0.12);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+
+  .stat-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.2rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 6px;
+    text-shadow: 0 0 20px rgba(201,168,76,0.3);
+  }
+  .stat-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 100px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(201,168,76,0.2);
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--paper-dark);
+    max-width: 680px;
+    line-height: 1.85;
+  }
+
+  /* ── FEATURES ── */
+  #features {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-mid) 50%, var(--ink) 100%);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .feature-card {
+    background: rgba(201,168,76,0.03);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .feature-card.visible { opacity: 1; transform: translateY(0); }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+  .feature-card:hover::before { height: 100%; }
+  .feature-card:hover {
+    background: rgba(201,168,76,0.06);
+    border-color: rgba(201,168,76,0.25);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(201,168,76,0.4));
+  }
+
+  .feature-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+
+  .feature-desc {
+    font-size: 0.95rem;
+    color: rgba(245,234,214,0.7);
+    line-height: 1.8;
+  }
+
+  /* ── SCREENSHOT / VIDEO SECTION ── */
+  #media {
+    text-align: center;
+  }
+
+  .media-frame {
+    margin-top: 50px;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .media-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background:
+      linear-gradient(135deg, rgba(139,26,26,0.3) 0%, rgba(10,7,5,0.9) 50%, rgba(45,106,79,0.2) 100%),
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.02) 40px, rgba(201,168,76,0.02) 41px);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .media-placeholder::before {
+    content: '▶';
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.6;
+    text-shadow: 0 0 30px rgba(201,168,76,0.5);
+    transition: all 0.3s;
+  }
+  .media-placeholder:hover::before {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  .media-caption {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(201,168,76,0.4);
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  /* ── WORLD / LORE ── */
+  #lore {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    #lore { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .lore-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+    max-height: 500px;
+  }
+
+  .lore-bg {
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse at 30% 70%, rgba(139,26,26,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 30%, rgba(45,106,79,0.3) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(10,7,5,0.3) 0%, rgba(26,18,8,0.8) 100%);
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lore-symbol {
+    font-size: 8rem;
+    opacity: 0.15;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.3));
+  }
+
+  .lore-content .section-body { font-size: 1rem; }
+
+  .lore-quote {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-left: 2px solid var(--gold);
+    background: rgba(201,168,76,0.04);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gold-pale);
+    line-height: 1.7;
+  }
+  .lore-quote cite {
+    display: block;
+    font-style: normal;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(201,168,76,0.5);
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ── PROFESSIONS ── */
+  #professions {
+    text-align: center;
+  }
+
+  .professions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 48px;
+  }
+
+  .profession-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(201,168,76,0.04);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: rgba(245,234,214,0.8);
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  .profession-tag.visible { opacity: 1; transform: scale(1); }
+  .profession-tag:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  /* ── REQUIREMENTS ── */
+  #requirements {
+    background: rgba(201,168,76,0.03);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    padding: 80px 40px;
+    max-width: 100%;
+  }
+
+  #requirements .inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  @media (max-width: 600px) {
+    #requirements .inner { grid-template-columns: 1fr; }
+  }
+
+  .req-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .req-title::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2); }
+
+  .req-list { list-style: none; }
+  .req-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    font-size: 0.9rem;
+  }
+  .req-list li:last-child { border-bottom: none; }
+  .req-key {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+  }
+  .req-val {
+    color: var(--paper-dark);
+    font-size: 0.9rem;
+    text-align: right;
+    max-width: 60%;
+  }
+
+  /* ── FAQ ── */
+  #faq {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 100px 20px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--paper);
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-align: left;
+    padding: 24px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s;
+  }
+  .faq-q:hover { color: var(--gold-light); }
+  .faq-q .arrow {
+    color: var(--gold);
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+  }
+  .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding-bottom: 24px;
+  }
+  .faq-a p {
+    font-size: 0.95rem;
+    color: rgba(245,234,214,0.7);
+    line-height: 1.85;
+  }
+
+  /* ── FINAL CTA ── */
+  #final-cta {
+    position: relative;
+    text-align: center;
+    padding: 120px 20px;
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .final-cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(139,26,26,0.3) 0%, transparent 70%),
+      linear-gradient(180deg, var(--ink) 0%, var(--ink-mid) 50%, var(--ink) 100%);
+    z-index: -1;
+  }
+
+  .final-cta-bg::before {
+    content: '⚔';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30vw;
+    color: rgba(201,168,76,0.03);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .final-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
+
+  .final-sub {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--paper-dark);
+    margin-bottom: 48px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(0,0,0,0.5);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: rgba(201,168,76,0.5);
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .footer-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.4);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(245,234,214,0.25);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    margin-top: 24px;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(201,168,76,0.5);
+    text-transform: uppercase;
+  }
+  .trust-check { color: var(--jade-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── GEO BLOCKED MESSAGE ── */
+  #geo-blocked {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,7,5,0.97);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+  }
+
+  #geo-blocked.show { display: flex; }
+
+  .blocked-box {
+    max-width: 500px;
+  }
+
+  .blocked-icon { font-size: 4rem; margin-bottom: 20px; }
+
+  .blocked-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .blocked-msg {
+    color: rgba(245,234,214,0.6);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 36px;
+    border: 1px solid rgba(201,168,76,0.4);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.12); }
+    .stat-item:nth-child(2n) { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- GEO Banner (shown if allowed) -->
+<div id="geo-banner">🗡 Available in your region — Download Now & Begin Your Journey</div>
+
+<!-- GEO Blocked Modal -->
+<div id="geo-blocked">
+  <div class="blocked-box">
+    <div class="blocked-icon">🌊</div>
+    <div class="blocked-title">Not Available in Your Region</div>
+    <p class="blocked-msg">Where Winds Meet is currently available for Windows PC in the US, Canada, United Kingdom, Australia, and New Zealand. We hope to expand to more regions soon.</p>
+    <a href="https://www.dropbox.com/scl/fo/qxhas6equ2cfd0wvmi6fy/ALz4XwEHPik2KW-lyknwZdQ?rlkey=jggk8puk1k2ya2bnbyp4sk2kg&st=kkzkvtja&dl=0" class="btn-secondary">
+      Browse Materials Anyway
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- HERO                                        -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- SVG ink brush strokes -->
+  <svg class="ink-stroke ink-stroke-1" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 30 Q50 5 100 25 Q150 45 190 20" stroke="#c9a84c" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </svg>
+  <svg class="ink-stroke ink-stroke-2" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 60 Q40 20 80 40 Q120 60 155 15" stroke="#c9a84c" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </svg>
+
+  <div class="hero-eyebrow">Ancient China · 10th Century · Wuxia RPG</div>
+
+  <h1 class="hero-title">
+    Where Winds Meet
+    <span>御 風 而 行</span>
+  </h1>
+
+  <p class="hero-tagline">
+    An epic open-world action RPG set in ancient China. Master legendary sword techniques, walk on water, and carve your destiny across a living, breathing dynasty.
+  </p>
+
+  <div class="cta-block" id="cta-hero">
+    <a href="https://www.dropbox.com/scl/fo/qxhas6equ2cfd0wvmi6fy/ALz4XwEHPik2KW-lyknwZdQ?rlkey=jggk8puk1k2ya2bnbyp4sk2kg&st=kkzkvtja&dl=0" 
+       class="btn-primary" id="main-cta" target="_blank" rel="noopener">
+      <span class="btn-icon">⚔</span>
+      Download Free — Windows PC
+    </a>
+    <div class="platform-badge">
+      🖥 Windows PC Only &nbsp;·&nbsp; Free to Play
+    </div>
+    <div class="btn-sub">Checking your region…</div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- STATS                                       -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">10th</div>
+      <div class="stat-label">Century China</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1000s</div>
+      <div class="stat-label">Unique NPCs</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">Open</div>
+      <div class="stat-label">World RPG</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Professions</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TRAILER + SCREENSHOTS                       -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="media" style="max-width:1100px;margin:0 auto;padding:80px 20px 40px;text-align:center;">
+  <div class="section-label" style="justify-content:center;">Watch & Explore</div>
+  <h2 class="section-title">See the World Come Alive</h2>
+
+  <!-- YouTube Trailer Tabs -->
+  <div class="trailer-tabs" style="display:flex;justify-content:center;gap:12px;margin:32px 0 24px;">
+    <button class="trailer-tab active" onclick="switchTrailer('Al8yo6Pzvcg', this)">
+      🎬 Global Launch Trailer
+    </button>
+    <button class="trailer-tab" onclick="switchTrailer('ap1xpnhZoG8', this)">
+      ⚔ Gameplay Trailer
+    </button>
+  </div>
+
+  <div class="video-wrapper" style="position:relative;width:100%;max-width:900px;margin:0 auto;aspect-ratio:16/9;border:1px solid rgba(201,168,76,0.2);box-shadow:0 0 60px rgba(139,26,26,0.3);">
+    <iframe 
+      id="yt-player"
+      src="https://www.youtube.com/embed/Al8yo6Pzvcg?rel=0&modestbranding=1&color=white" 
+      title="Where Winds Meet - Global Launch Trailer"
+      frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen
+      style="position:absolute;top:0;left:0;width:100%;height:100%;">
+    </iframe>
+  </div>
+
+  <!-- Steam Review Badges -->
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:40px 0 10px;">
+    <div style="text-align:center;padding:18px 28px;border:1px solid rgba(102,192,244,0.3);background:rgba(102,192,244,0.05);">
+      <div style="font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:#66c0f4;text-shadow:0 0 20px rgba(102,192,244,0.4);">Very Positive</div>
+      <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.2em;color:rgba(201,168,76,0.5);text-transform:uppercase;margin-top:6px;">87% of 57,000+ Reviews</div>
+    </div>
+    <div style="text-align:center;padding:18px 28px;border:1px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.05);">
+      <div style="font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--gold-light);">104K+</div>
+      <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.2em;color:rgba(201,168,76,0.5);text-transform:uppercase;margin-top:6px;">Steam Reviews</div>
+    </div>
+    <div style="text-align:center;padding:18px 28px;border:1px solid rgba(82,183,136,0.3);background:rgba(82,183,136,0.05);">
+      <div style="font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--jade-light);">Free</div>
+      <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.2em;color:rgba(201,168,76,0.5);text-transform:uppercase;margin-top:6px;">To Play · Nov 14, 2025</div>
+    </div>
+  </div>
+
+  <!-- Screenshot Gallery -->
+  <div style="margin-top:50px;">
+    <div class="section-label" style="justify-content:center;margin-bottom:24px;">Official Art & Screenshots</div>
+    <div class="screenshot-grid">
+      <div class="screenshot-item" onclick="openLightbox(0)" style="grid-column:span 2;aspect-ratio:21/9;">
+        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3564740/a99a416702e2be2549b1a554b82cfda970a27130/page_bg_raw.jpg?t=1770361858"
+             alt="Where Winds Meet - Key Art" loading="lazy" style="object-position:center 30%;">
+        <div class="screenshot-overlay">🔍 Official Key Art</div>
+      </div>
+      <div class="screenshot-item" onclick="openLightbox(1)">
+        <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3564740/6d94b048393d5358690a04a7db99f2c9739c703c/header.jpg?t=1770361858"
+             alt="Where Winds Meet - Header Art" loading="lazy">
+        <div class="screenshot-overlay">🔍</div>
+      </div>
+      <div class="screenshot-item" onclick="openLightbox(2)">
+        <img src="https://cdn.fastly.steamstatic.com/steamcommunity/public/images/apps/3564740/531ce29af277670c3aedc30d3b0bef92ee1b18c4.jpg"
+             alt="Where Winds Meet - Community Art" loading="lazy">
+        <div class="screenshot-overlay">🔍</div>
+      </div>
+      <div class="screenshot-item" onclick="openLightbox(3)" style="grid-column:span 2;aspect-ratio:21/9;">
+        <img src="https://i.ibb.co/bgCF6PPk/1.jpg"
+             alt="Where Winds Meet - Gameplay Screenshot" loading="lazy" style="object-fit:cover;object-position:center;">
+        <div class="screenshot-overlay">🔍 Gameplay</div>
+      </div>
+    </div>
+    <p style="margin-top:16px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.2em;color:rgba(201,168,76,0.4);text-transform:uppercase;">
+      Official Art · Everstone Studio / NetEase Games
+    </p>
+  </div>
+</section>
+
+<style>
+  .trailer-tab {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: rgba(245,234,214,0.6);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .trailer-tab:hover, .trailer-tab.active {
+    background: rgba(139,26,26,0.4);
+    border-color: rgba(201,168,76,0.5);
+    color: var(--gold-light);
+  }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  @media (max-width: 600px) {
+    .screenshot-grid { grid-template-columns: 1fr; }
+  }
+
+  .screenshot-item {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    cursor: pointer;
+    border: 1px solid rgba(201,168,76,0.1);
+    background: rgba(26,18,8,0.8);
+  }
+  .screenshot-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
+  }
+  .screenshot-item:hover img { transform: scale(1.05); }
+
+  .screenshot-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .screenshot-item:hover .screenshot-overlay { opacity: 1; }
+
+  /* Lightbox */
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 5000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  #lightbox-close {
+    position: absolute;
+    top: 20px; right: 30px;
+    font-size: 2rem;
+    color: var(--gold);
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+  #lightbox-nav {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+  }
+  #lightbox-nav button {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #lightbox-nav button:hover { background: rgba(201,168,76,0.2); }
+</style>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-nav">
+    <button onclick="navLightbox(-1)">← Prev</button>
+    <button onclick="navLightbox(1)">Next →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- FEATURES                                    -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="features">
+  <div class="section-label">Core Gameplay</div>
+  <h2 class="section-title">A World Without Limits</h2>
+  <p class="section-body">Where Winds Meet merges the freedom of life simulation with the visceral thrill of Wuxia combat — every choice shapes a dynasty on the edge of transformation.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">⚔</span>
+      <div class="feature-title">Dynamic Wuxia Combat</div>
+      <p class="feature-desc">Execute fluid, physics-driven sword techniques inspired by real Chinese martial arts. Parry, counter, and chain aerial acrobatics in real-time combat that feels alive.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🌊</span>
+      <div class="feature-title">Legendary Techniques</div>
+      <p class="feature-desc">Master the art of walking on water, gliding on wind currents, and leaping between treetops. Unlock mythical abilities as you grow in mastery and power.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🏯</span>
+      <div class="feature-title">Living Open World</div>
+      <p class="feature-desc">A vast, historically-grounded ancient China where seasons change, economies shift, and your actions ripple through thousands of interconnected lives.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚖</span>
+      <div class="feature-title">Dynasty Simulated</div>
+      <p class="feature-desc">Navigate the turbulent chaos between kingdoms. Forge alliances, fuel rebellions, or rise above the conflict — the political landscape responds to you.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🌿</span>
+      <div class="feature-title">Life Beyond Combat</div>
+      <p class="feature-desc">Choose your path: become a physician healing villages, an architect raising monuments, a merchant controlling trade routes, or a wandering bodyguard for hire.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎋</span>
+      <div class="feature-title">Deep Story & Culture</div>
+      <p class="feature-desc">Immerse in authentic Tang-era culture — poetry, calligraphy, court politics, and the philosophical tensions between Taoism, Confucianism, and Buddhist schools.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="max-width:1100px;margin:0 auto;"><div class="divider-icon">⸻ 剑 ⸻</div></div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- LORE / WORLD                                -->
+<!-- ═══════════════════════════════════════════ -->
+<section style="padding:80px 20px;">
+  <div id="lore" style="max-width:1100px;margin:0 auto;">
+    <div class="lore-visual">
+      <div class="lore-bg">
+        <div class="lore-symbol">武</div>
+      </div>
+    </div>
+    <div class="lore-content">
+      <div class="section-label">The World</div>
+      <h2 class="section-title">Ancient China, 10th Century</h2>
+      <p class="section-body">
+        The Five Dynasties era — a time of fractured kingdoms, shifting loyalties, and extraordinary martial arts schools. You are a young sword master caught in the currents of history, searching for purpose in a land where power and honour are perpetually at war.
+        <br><br>
+        Traverse mist-shrouded mountains, navigate bustling Tang capitals, sail through gorges carved by ancient rivers, and enter secret valleys where martial arts sects guard knowledge older than dynasties.
+      </p>
+      <blockquote class="lore-quote">
+        "The wind carries no sword, yet it cuts through stone. So too must the wandering swordsman learn — not through force, but through yielding."
+        <cite>— Opening Scroll, Where Winds Meet</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PROFESSIONS                                 -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="professions" style="max-width:1100px;margin:0 auto;padding:80px 20px;text-align:center;">
+  <div class="section-label" style="justify-content:center;">Choose Your Path</div>
+  <h2 class="section-title">Your Story, Your Profession</h2>
+  <p class="section-body" style="margin:0 auto 20px;">Beyond the blade, an entire civilization awaits your shaping.</p>
+
+  <div class="professions-grid">
+    <div class="profession-tag">⚔ Swordmaster</div>
+    <div class="profession-tag">🌿 Physician</div>
+    <div class="profession-tag">🏛 Architect</div>
+    <div class="profession-tag">🛡 Bodyguard</div>
+    <div class="profession-tag">🎭 Entertainer</div>
+    <div class="profession-tag">📜 Scholar</div>
+    <div class="profession-tag">⚱ Merchant</div>
+    <div class="profession-tag">🎨 Artisan</div>
+    <div class="profession-tag">🌾 Farmer</div>
+    <div class="profession-tag">🐟 Fisherman</div>
+    <div class="profession-tag">🏹 Hunter</div>
+    <div class="profession-tag">🔥 Blacksmith</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SYSTEM REQUIREMENTS                         -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="requirements">
+  <div class="inner">
+    <div>
+      <div class="section-label" style="margin-bottom:24px;">Minimum Requirements</div>
+      <ul class="req-list">
+        <li><span class="req-key">OS</span><span class="req-val">Windows 10 64-bit</span></li>
+        <li><span class="req-key">Processor</span><span class="req-val">Intel i5-8400 / AMD Ryzen 5 2600</span></li>
+        <li><span class="req-key">Memory</span><span class="req-val">8 GB RAM</span></li>
+        <li><span class="req-key">Graphics</span><span class="req-val">GTX 1060 6GB / RX 580</span></li>
+        <li><span class="req-key">Storage</span><span class="req-val">60 GB available space</span></li>
+        <li><span class="req-key">Platform</span><span class="req-val">Windows PC Only</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:24px;">Recommended</div>
+      <ul class="req-list">
+        <li><span class="req-key">OS</span><span class="req-val">Windows 10/11 64-bit</span></li>
+        <li><span class="req-key">Processor</span><span class="req-val">Intel i7-8700 / AMD Ryzen 7 3700X</span></li>
+        <li><span class="req-key">Memory</span><span class="req-val">16 GB RAM</span></li>
+        <li><span class="req-key">Graphics</span><span class="req-val">RTX 2070 / RX 5700 XT</span></li>
+        <li><span class="req-key">Storage</span><span class="req-val">60 GB SSD</span></li>
+        <li><span class="req-key">DirectX</span><span class="req-val">Version 12</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- FAQ                                         -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="faq" style="max-width:760px;margin:0 auto;padding:100px 20px;">
+  <div class="section-label" style="justify-content:center;">FAQ</div>
+  <h2 class="section-title" style="text-align:center;">Questions & Answers</h2>
+
+  <div style="margin-top:48px;">
+    <div class="faq-item open">
+      <button class="faq-q">Is Where Winds Meet free to download? <span class="arrow">▲</span></button>
+      <div class="faq-a"><p>Yes — access to the game's creative materials and download assets is completely free. Click the Download button and you'll be taken directly to the files. No credit card or account required.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Which platforms is it available on? <span class="arrow">▼</span></button>
+      <div class="faq-a"><p>Where Winds Meet is currently available exclusively on Windows PC. Mac and console versions have not been announced. Make sure your system meets the minimum requirements above.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Which countries can download the game? <span class="arrow">▼</span></button>
+      <div class="faq-a"><p>The game is currently available in the United States, Canada, United Kingdom, Australia, and New Zealand. If you are outside these regions, access may be restricted. We hope to expand availability in the future.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What kind of game is Where Winds Meet? <span class="arrow">▼</span></button>
+      <div class="faq-a"><p>It's an epic open-world action RPG set in 10th-century China, deeply rooted in the Wuxia (Chinese martial arts) tradition. You can engage in dynamic combat, explore a vast world, and even live a full civilian life through dozens of professions — all while navigating a dynasty in conflict.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do I need a high-end PC? <span class="arrow">▼</span></button>
+      <div class="faq-a"><p>The game runs on mid-range hardware. See the system requirements above. For the best experience — stable frame rate and maximum visual fidelity — we recommend the specs listed in the Recommended column.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- FINAL CTA                                   -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="final-cta">
+  <div class="final-cta-bg"></div>
+  <div class="section-label" style="justify-content:center;margin-bottom:24px;">Begin Your Journey</div>
+  <h2 class="final-title">Your Legend Awaits</h2>
+  <p class="final-sub">Step into ancient China. The wind is already rising.</p>
+
+  <a href="https://www.dropbox.com/scl/fo/qxhas6equ2cfd0wvmi6fy/ALz4XwEHPik2KW-lyknwZdQ?rlkey=jggk8puk1k2ya2bnbyp4sk2kg&st=kkzkvtja&dl=0" 
+     class="btn-primary" id="final-cta-btn" target="_blank" rel="noopener"
+     style="font-size:15px;padding:22px 64px;">
+    <span class="btn-icon">⚔</span>
+    Download Now — Free
+  </a>
+
+  <div class="trust-bar">
+    <div class="trust-item"><span class="trust-check">✓</span> Free Download</div>
+    <div class="trust-item"><span class="trust-check">✓</span> Windows PC Only</div>
+    <div class="trust-item"><span class="trust-check">✓</span> No Account Required</div>
+    <div class="trust-item"><span class="trust-check">✓</span> Instant Access</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- FOOTER                                      -->
+<!-- ═══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">Where Winds Meet</div>
+  <div class="footer-links">
+    <a href="https://www.dropbox.com/scl/fo/qxhas6equ2cfd0wvmi6fy/ALz4XwEHPik2KW-lyknwZdQ?rlkey=jggk8puk1k2ya2bnbyp4sk2kg&st=kkzkvtja&dl=0" target="_blank">Download</a>
+    <a href="#features">Features</a>
+    <a href="#requirements">System Requirements</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="footer-copy">© 2024 Where Winds Meet. Available on Windows PC · US · CA · UK · AU · NZ</div>
+</footer>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCRIPTS                                     -->
+<!-- ═══════════════════════════════════════════ -->
+<script>
+// ── CUSTOM CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '6px';
+    cursor.style.height = '6px';
+    ring.style.width = '56px';
+    ring.style.height = '56px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+  });
+});
+
+// ── PARTICLES ──
+const particleContainer = document.getElementById('particles');
+function createParticle() {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = (Math.random() * 8) + 's';
+  p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
+  particleContainer.appendChild(p);
+  setTimeout(() => p.remove(), 22000);
+}
+for(let i = 0; i < 30; i++) setTimeout(createParticle, i * 300);
+setInterval(createParticle, 800);
+
+// ── GEO DETECTION ──
+const ALLOWED_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'NZ'];
+
+async function checkGeo() {
+  try {
+    const res = await fetch('https://ipapi.co/json/');
+    const data = await res.json();
+    const country = data.country_code;
+
+    if (!ALLOWED_COUNTRIES.includes(country)) {
+      document.getElementById('geo-blocked').classList.add('show');
+      document.querySelectorAll('#main-cta, #final-cta-btn').forEach(btn => {
+        btn.style.opacity = '0.4';
+        btn.style.pointerEvents = 'none';
+      });
+    } else {
+      document.getElementById('geo-banner').style.display = 'block';
+      document.querySelector('.btn-sub').textContent = '✓ Available in your region — Free & Instant';
+      document.querySelector('.btn-sub').style.color = 'rgba(82,183,136,0.8)';
+    }
+  } catch(e) {
+    // On fail: show CTA anyway (don't block)
+    document.querySelector('.btn-sub').textContent = 'Free download — Windows PC';
+  }
+}
+checkGeo();
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, entry.target.dataset.delay || 0);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.feature-card').forEach((el, i) => {
+  el.dataset.delay = i * 100;
+  observer.observe(el);
+});
+
+document.querySelectorAll('.stat-item').forEach((el, i) => {
+  el.dataset.delay = i * 120;
+  observer.observe(el);
+});
+
+document.querySelectorAll('.profession-tag').forEach((el, i) => {
+  el.dataset.delay = i * 60;
+  observer.observe(el);
+});
+
+// ── FAQ ACCORDION ──
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.arrow').textContent = '▼';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.querySelector('.arrow').textContent = '▲';
+    }
+  });
+});
+
+// ── TRAILER SWITCHER ──
+function switchTrailer(videoId, btn) {
+  document.getElementById('yt-player').src = 
+    `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&color=white`;
+  document.querySelectorAll('.trailer-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── LIGHTBOX ──
+const screenshots = [
+  'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3564740/a99a416702e2be2549b1a554b82cfda970a27130/page_bg_raw.jpg?t=1770361858',
+  'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3564740/6d94b048393d5358690a04a7db99f2c9739c703c/header.jpg?t=1770361858',
+  'https://cdn.fastly.steamstatic.com/steamcommunity/public/images/apps/3564740/531ce29af277670c3aedc30d3b0bef92ee1b18c4.jpg',
+  'https://i.ibb.co/bgCF6PPk/1.jpg',
+];
+let currentImg = 0;
+function openLightbox(i) {
+  currentImg = i;
+  document.getElementById('lightbox-img').src = screenshots[i] || screenshots[0];
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function navLightbox(dir) {
+  currentImg = (currentImg + dir + screenshots.length) % screenshots.length;
+  document.getElementById('lightbox-img').src = screenshots[currentImg];
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
